@@ -141,7 +141,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   transform: rotate(45deg);
 }
 
-.member-photo, .release-art, .about-photo, .gallery-item { position: relative; }
+.member-photo, .release-art, .about-photo, .gallery-item, .featured-cover { position: relative; }
 .release-art img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .release-art .ph-label { font-size: 0.52rem; letter-spacing: 0.18em; gap: 0.35rem; bottom: 0.6rem; left: 0.3rem; right: 0.3rem; }
 .release-art .ph-label::before { width: 5px; height: 5px; }
@@ -349,7 +349,60 @@ a[data-placeholder] { cursor: default; }
 }
 .hero-actions {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;
-  margin-top: clamp(2.2rem, 4vw, 3rem);
+  margin-top: clamp(1.6rem, 3vw, 2.4rem);
+}
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  margin-top: clamp(1.5rem, 2.6vw, 2.1rem);
+  padding: 0.5rem 1.15rem 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
+  background: rgba(11, 10, 9, 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.35s, color 0.35s, background-color 0.35s;
+}
+.hero-pill::before {
+  content: "";
+  width: 7px; height: 7px; flex: none;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201, 169, 106, 0.2);
+}
+.hero-pill em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.2em;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--gold-light);
+}
+.hero-pill:hover, .hero-pill:focus-visible {
+  border-color: var(--gold);
+  color: var(--cream);
+  background: rgba(11, 10, 9, 0.65);
+}
+
+/* Optional hero background video (uncomment the <video> in index.html) */
+.hero-media video {
+  display: none;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center 40%;
+}
+.hero.has-video .hero-media video,
+.hero:has(video) .hero-media video { display: block; }
+.hero.has-video .hero-media img,
+.hero:has(video) .hero-media img { display: none; }
+@media (max-width: 1023px), (prefers-reduced-motion: reduce) {
+  .hero.has-video .hero-media video,
+  .hero:has(video) .hero-media video { display: none; }
+  .hero.has-video .hero-media img,
+  .hero:has(video) .hero-media img { display: block; }
 }
 
 .scroll-cue {
@@ -376,6 +429,111 @@ a[data-placeholder] { cursor: default; }
 }
 .ph-badge code { text-transform: none; letter-spacing: 0; color: var(--gold-light); }
 .ph-badge-hero { right: var(--gutter); bottom: 1.6rem; }
+
+/* ==========================================================================
+   FEATURED SINGLE — Hold On
+   Default badge is “Coming soon”. Add .is-out-now to the section for “Out now”.
+   ========================================================================== */
+.featured-section {
+  background:
+    radial-gradient(ellipse at 18% 45%, rgba(201, 169, 106, 0.1) 0%, transparent 52%),
+    radial-gradient(ellipse at 80% 80%, rgba(201, 169, 106, 0.04) 0%, transparent 46%),
+    linear-gradient(180deg, var(--black) 0%, var(--charcoal) 48%, var(--black) 100%);
+  overflow: hidden;
+}
+.featured-inner {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+.featured-cover {
+  width: min(100%, 520px);
+  margin-inline: auto;
+  aspect-ratio: 1;
+}
+.featured-cover::before {
+  content: "";
+  position: absolute;
+  inset: auto 4.5% -4.5% -4.5%;
+  top: -4.5%;
+  border: 1px solid var(--gold);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+.featured-cover img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 40px 80px -24px rgba(0, 0, 0, 0.85),
+    0 0 80px -16px rgba(201, 169, 106, 0.18);
+}
+.featured-cover .ph-label { z-index: 3; }
+.featured-copy { text-align: center; }
+.featured-kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.15rem;
+  margin-bottom: 1.15rem;
+}
+.featured-kicker .eyebrow { margin-bottom: 0; }
+.featured-badge {
+  display: inline-flex; align-items: center;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.featured-section .badge-out { display: none; }
+.featured-section.is-out-now .badge-coming { display: none; }
+.featured-section.is-out-now .badge-out { display: inline; }
+.featured-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3.6rem, 9vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+}
+.featured-copy .ornament { margin-top: 1.35rem; }
+.featured-date {
+  margin-top: 1.15rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  color: var(--cream-dim);
+}
+.featured-listen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: clamp(1.8rem, 3.5vw, 2.5rem);
+  margin-inline: auto;
+  max-width: 28.5rem;
+}
+.featured-listen .btn { width: 100%; justify-content: center; min-width: 0; }
+
+@media (min-width: 860px) {
+  .featured-inner {
+    grid-template-columns: minmax(280px, 0.88fr) minmax(0, 1.12fr);
+  }
+  .featured-cover { margin-inline: 0; width: 100%; }
+  .featured-copy { text-align: left; }
+  .featured-kicker { justify-content: flex-start; }
+  .featured-copy .ornament { justify-content: flex-start; }
+  .featured-copy .ornament::before { display: none; }
+  .featured-copy .ornament::after { width: 110px; }
+  .featured-listen { margin-inline: 0; }
+}
 
 /* ==========================================================================
    VIDEO
@@ -708,6 +866,20 @@ a[data-placeholder] { cursor: default; }
   .member-card:last-child { grid-column: 1 / -1; width: calc(50% - clamp(1rem, 2.5vw, 1.75rem) / 2); justify-self: center; }
   .hero-actions .btn { width: 100%; max-width: 320px; }
   .scroll-cue { display: none; }
+  .featured-cover { width: min(86%, 340px); }
+  .featured-listen { gap: 0.65rem; max-width: none; }
+  .featured-listen .btn {
+    padding-inline: 0.5rem;
+    letter-spacing: 0.1em;
+    font-size: 0.62rem;
+  }
+}
+
+/* Mid-width header: extra “Hold On” nav item — hide socials so the bar doesn’t wrap */
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .nav-social { display: none; }
+  .nav-list { gap: 0.95rem; }
+  .nav { gap: 1.1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

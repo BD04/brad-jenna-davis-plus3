@@ -40,6 +40,7 @@
 
       <nav class="nav" id="siteNav" aria-label="Primary">
         <ul class="nav-list">
+          <li><a href="#hold-on">Hold On</a></li>
           <li><a href="#video">Video</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#music">Music</a></li>
@@ -69,9 +70,22 @@
     <!-- ============================================================
          HERO
          Photo: replace images/hero.jpg (landscape, ~2400×1350 or larger)
+         Optional background video: save a muted looping clip as
+         images/hero.mp4, then uncomment the <video> in .hero-media
+         (see README). Phones and “reduce motion” keep the still photo.
          ============================================================ -->
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-media" aria-hidden="true">
+        <!--
+          Optional hero background video. When images/hero.mp4 is ready,
+          uncomment the <video> below. It is muted, autoplays, loops, and
+          uses images/hero.jpg as the poster. CSS/JS hide and pause it on
+          mobile and when the visitor prefers reduced motion.
+
+          <video muted autoplay loop playsinline poster="images/hero.jpg" preload="metadata">
+            <source src="images/hero.mp4" type="video/mp4">
+          </video>
+        -->
         <img src="images/hero.jpg" alt="" width="2200" height="1237" fetchpriority="high">
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
@@ -88,6 +102,8 @@
 
         <p class="hero-tagline reveal">[Tagline coming soon]</p>
 
+        <a class="hero-pill reveal" href="#hold-on">New single: <em>Hold On</em></a>
+
         <div class="hero-actions reveal">
           <a class="btn btn-gold" href="#video">
             <svg class="btn-icon" aria-hidden="true"><use href="#i-play"/></svg>
@@ -97,12 +113,71 @@
         </div>
       </div>
 
-      <a class="scroll-cue" href="#video" aria-label="Scroll to the music video">
+      <a class="scroll-cue" href="#hold-on" aria-label="Scroll to the new single, Hold On">
         <span class="scroll-cue-text">Scroll</span>
         <span class="scroll-cue-line" aria-hidden="true"></span>
       </a>
 
       <span class="ph-badge ph-badge-hero">Placeholder image · replace <code>images/hero.jpg</code></span>
+    </section>
+
+    <!-- ============================================================
+         FEATURED SINGLE — Hold On
+         Cover: replace images/hold-on-cover.jpg (square, ~1400×1400)
+         Links: paste real Spotify / Apple Music / YouTube / Amazon Music
+         URLs in the listen buttons below, then remove data-placeholder
+         and aria-disabled="true".
+         When the single is out, add the class "is-out-now" to this
+         <section> to switch the badge from “Coming soon” to “Out now”.
+         ============================================================ -->
+    <section class="section featured-section" id="hold-on" aria-labelledby="holdOnTitle">
+      <div class="container featured-inner">
+        <figure class="featured-cover reveal">
+          <img src="images/hold-on-cover.jpg" alt="Hold On — cover art coming soon" width="1400" height="1400">
+          <span class="ph-label">Cover art coming soon</span>
+        </figure>
+
+        <div class="featured-copy reveal">
+          <div class="featured-kicker">
+            <p class="eyebrow">New Single</p>
+            <p class="featured-badge">
+              <span class="badge-coming">Coming soon</span>
+              <span class="badge-out">Out now</span>
+            </p>
+          </div>
+          <h2 class="featured-title" id="holdOnTitle">Hold On</h2>
+          <span class="ornament" aria-hidden="true"><i></i></span>
+          <p class="featured-date">[Release date coming soon]</p>
+
+          <div class="featured-listen">
+            <!--
+              Listen links for “Hold On”:
+              Replace each href="#" with the real URL, then remove
+              data-placeholder and aria-disabled="true" from that button.
+            -->
+            <!-- Spotify: paste the track or single URL in href -->
+            <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">
+              <svg class="btn-icon" aria-hidden="true"><use href="#i-spotify"/></svg>
+              Spotify
+            </a>
+            <!-- Apple Music: paste the song URL in href -->
+            <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">
+              <svg class="btn-icon" aria-hidden="true"><use href="#i-apple"/></svg>
+              Apple Music
+            </a>
+            <!-- YouTube: paste the official audio or video URL in href -->
+            <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">
+              <svg class="btn-icon" aria-hidden="true"><use href="#i-youtube"/></svg>
+              YouTube
+            </a>
+            <!-- Amazon Music: paste the track URL in href -->
+            <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">
+              <svg class="btn-icon" aria-hidden="true"><use href="#i-amazon"/></svg>
+              Amazon Music
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ============================================================
@@ -397,6 +472,7 @@
 
       <nav aria-label="Footer">
         <ul class="footer-nav">
+          <li><a href="#hold-on">Hold On</a></li>
           <li><a href="#video">Video</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#music">Music</a></li>
@@ -427,6 +503,7 @@
     <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/></symbol>
     <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 9.6c3.3-1 6.9-.7 9.8 1M7.8 12.6c2.7-.8 5.7-.5 8 .9M8.4 15.4c2.1-.6 4.4-.4 6.2.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
     <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z" fill="currentColor"/></symbol>
+    <symbol id="i-amazon" viewBox="0 0 24 24"><path d="M4.6 16.8c3.6 2.2 8.2 2.8 12.4 1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.2 16.6c.85.35 2.05 1.05 2.35 1.55.12.2-.02.32-.24.2-1.15-.62-2.2-1.08-3.15-1.28-.22-.04-.28-.32-.08-.44.5-.3 1.05-.62 1.12-.03z" fill="currentColor"/><path d="M9.15 6.05c.7-1.25 2-1.95 3.45-1.95 2.15 0 3.5 1.4 3.5 3.4 0 1.55-.55 2.35-1.95 3.2l-1.35.85v.7c0 .4.25.55 1.1.55h1.45v1.25h-2.7c-1.25 0-1.95-.6-1.95-1.75v-1.25c0-.8.3-1.4 1.75-2.25l.9-.55c.75-.5.95-.85.95-1.45 0-.7-.5-1.15-1.35-1.15-.9 0-1.45.5-1.75 1.35L9.15 6.05z" fill="currentColor"/></symbol>
   </svg>
 
   <script src="js/main.js" defer></script>

@@ -3,6 +3,8 @@
 A premium, single-page static website for the singing family group **Brad & Jenna Davis+3**.
 Plain HTML, CSS and JavaScript — no build step. It deploys straight to GitHub Pages.
 
+Live preview: [bd04.github.io/brad-jenna-davis-plus3](https://bd04.github.io/brad-jenna-davis-plus3/) · repo: [github.com/BD04/brad-jenna-davis-plus3](https://github.com/BD04/brad-jenna-davis-plus3)
+
 ```
 davis-plus3-site/
 ├── index.html          ← all page content (text, sections, placeholders)
@@ -17,7 +19,7 @@ davis-plus3-site/
 - **Palette:** deep charcoal / black backgrounds with warm gold and cream accents.
 - **Type:** *Cormorant Garamond* (elegant serif for the name and headings) + *Jost* (clean sans for navigation, labels and buttons), loaded from Google Fonts.
 - **Feel:** full-screen cinematic hero with a large serif name lockup ("Brad & Jenna" over a tracked-out "DAVIS+3"), gold-outlined buttons, thin gold line-and-diamond ornaments, subtle scroll-reveal animations, and a sticky navigation bar that turns solid with a blur once you scroll.
-- **Sections:** Hero → Music Video → About the Family (5 member cards) → Music / Listen → Tour & Events → Gallery → Booking / Contact → Newsletter → Footer.
+- **Sections:** Hero → Featured single (*Hold On*) → Music Video → About the Family (5 member cards) → Music / Listen → Tour & Events → Gallery → Booking / Contact → Newsletter → Footer.
 - Responsive and mobile-first, with a full-screen mobile menu. Respects "reduce motion" settings, has a skip link, visible focus states and labelled form fields.
 
 ## Preview locally
@@ -37,6 +39,8 @@ Then delete the small "Photo coming soon" label that sits on top of that slot in
 | Slot | File | Recommended size / shape |
 |---|---|---|
 | Hero background | `images/hero.jpg` | Landscape, ~2400×1350 or larger (keep the middle area fairly calm so the name reads well) |
+| Hero background video (optional) | `images/hero.mp4` | Wide, 10–20 seconds, muted-friendly (see below) |
+| Hold On cover art | `images/hold-on-cover.jpg` | Square 1:1, ~1400×1400 |
 | Music video poster | `images/video-poster.jpg` | 16:9, ~1920×1080 |
 | About – family photo | `images/about.jpg` | Portrait 4:5, ~1400×1750 |
 | Member cards (5) | `images/member-1.jpg` … `images/member-5.jpg` | Portrait 4:5, ~1000×1250 |
@@ -53,6 +57,27 @@ Then delete the small "Photo coming soon" label that sits on top of that slot in
 Delete those elements once the real photos are in.
 
 Tip: export photos as JPG at ~80% quality and keep each one under ~500 KB so the site stays fast.
+
+## Featured single — Hold On
+
+A featured-release section sits just below the hero, with a large square cover, a gold “New Single” label, the title **Hold On**, a release-date placeholder, and Listen buttons for Spotify, Apple Music, YouTube and Amazon Music.
+
+1. **Cover art:** overwrite `images/hold-on-cover.jpg` with the real square artwork, then delete the `<span class="ph-label">Cover art coming soon</span>` in that figure.
+2. **Listen links:** in the `#hold-on` section of `index.html`, find the four buttons (each has an HTML comment above it). Paste the real URL into `href="#"`, then remove `data-placeholder` and `aria-disabled="true"` from that button.
+3. **Release date:** replace `[Release date coming soon]` with the real date when you have one.
+4. **“Coming soon” / “Out now” badge:** the section defaults to *Coming soon*. When the single is out, add the class `is-out-now` to `<section class="section featured-section" id="hold-on" …>` so it becomes `<section class="section featured-section is-out-now" id="hold-on" …>`. That switches the badge with CSS only — no other edits needed.
+
+The hero also has a small “New single: Hold On” pill that jumps to this section, and “Hold On” is in the main and footer navigation.
+
+## Adding a hero background video
+
+The hero uses the still `images/hero.jpg` until a clip is ready. To add a muted, looping background video:
+
+1. Save a short, wide clip (about 10–20 seconds, no big cuts or on-screen titles needed) as `images/hero.mp4`.
+2. In `index.html`, inside `.hero-media`, uncomment the `<video muted autoplay loop playsinline poster="images/hero.jpg" …>` block (the comment shows the exact markup).
+3. Keep `images/hero.jpg` in place — it is the poster and the fallback. On phones (≤1023px) and for visitors who prefer reduced motion, the still photo is shown and the video is paused so the page stays light on data.
+
+To go back to a still-only hero later, comment the `<video>` out again.
 
 ## Adding the music video
 
@@ -98,6 +123,7 @@ Set each `href` to the real profile URL and remove `data-placeholder` and `aria-
 Search `index.html` for `[` to find every placeholder:
 
 - `[Tagline coming soon]` (hero)
+- `[Release date coming soon]` (Hold On featured section)
 - `[Bio coming soon]`, `[More about the family coming soon …]` (about)
 - `[Name]` for family members 3, 4 and 5 (member cards)
 - `[Spotify player embed coming soon]`, `[Apple Music player embed coming soon]`, `[Release title coming soon]`
