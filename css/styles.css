@@ -231,7 +231,7 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
   margin-top: 0.3rem;
   font-size: 0.64rem; letter-spacing: 0.42em; text-transform: uppercase; color: var(--gold);
 }
-.plus { font-size: 0.62em; vertical-align: super; letter-spacing: 0; margin-left: 0.08em; color: var(--gold-light); }
+.plus { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; font-size: 1.15em; vertical-align: baseline; letter-spacing: 0; margin-left: 0.12em; color: var(--gold-light); font-weight: 600; }
 
 .nav { display: flex; align-items: center; gap: clamp(1.25rem, 2.5vw, 2.5rem); }
 .nav-list { display: flex; gap: clamp(1.1rem, 2.2vw, 2.2rem); }
@@ -338,7 +338,7 @@ a[data-placeholder] { cursor: default; }
   padding-left: 0.42em; /* optical centering for tracked caps */
   white-space: nowrap;
 }
-.hero-surname .plus { font-size: 0.5em; letter-spacing: 0; vertical-align: super; }
+.hero-surname .plus { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; font-size: 1.35em; letter-spacing: 0.02em; vertical-align: baseline; margin-left: 0.18em; font-weight: 600; line-height: 1; text-shadow: 0 0 28px rgba(212,175,95,0.35); }
 
 .hero-tagline {
   margin-top: clamp(1.6rem, 3vw, 2.4rem);
