@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brad &amp; Jenna Davis+3</title>
+  <meta name="description" content="Brad &amp; Jenna Davis+3 — [Site description coming soon]">
+  <meta name="theme-color" content="#0b0a09">
+
+  <!-- Social preview (update once the professional photos are ready) -->
+  <meta property="og:title" content="Brad &amp; Jenna Davis+3">
+  <meta property="og:description" content="[Site description coming soon]">
+  <meta property="og:image" content="images/hero.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="images/hero.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================================================
+       HEADER / NAV  (transparent over the hero, solid once scrolled)
+       ============================================================ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Brad &amp; Jenna Davis+3 — home">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30.5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="0.6"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="500" fill="#f3ebdd">B<tspan font-style="italic" fill="#e3c98f" font-size="22">&#38;</tspan>J</text></svg>
+        <span class="brand-text">
+          <span class="brand-name">Brad <em>&amp;</em> Jenna</span>
+          <span class="brand-sub">Davis<span class="plus">+3</span></span>
+        </span>
+      </a>
+
+      <nav class="nav" id="siteNav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="#video">Video</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#music">Music</a></li>
+          <li><a href="#tour">Tour</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#booking">Contact</a></li>
+        </ul>
+        <a class="btn btn-gold btn-sm nav-cta" href="#booking">Book Us</a>
+
+        <!-- Social links: add real profile URLs to href, remove aria-disabled & data-placeholder -->
+        <ul class="social-list nav-social" aria-label="Social media (links coming soon)">
+          <li><a href="#" data-placeholder aria-disabled="true" aria-label="Facebook (link coming soon)"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          <li><a href="#" data-placeholder aria-disabled="true" aria-label="Instagram (link coming soon)"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+          <li><a href="#" data-placeholder aria-disabled="true" aria-label="YouTube (link coming soon)"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- ============================================================
+         HERO
+         Photo: replace images/hero.jpg (landscape, ~2400×1350 or larger)
+         ============================================================ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-media" aria-hidden="true">
+        <img src="images/hero.jpg" alt="" width="2200" height="1237" fetchpriority="high">
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <h1 class="hero-title reveal" id="heroTitle">
+          <span class="hero-line-1">Brad <span class="amp">&amp;</span> Jenna</span>
+          <span class="hero-line-2">
+            <span class="rule" aria-hidden="true"></span>
+            <span class="hero-surname">Davis<span class="plus">+3</span></span>
+            <span class="rule" aria-hidden="true"></span>
+          </span>
+        </h1>
+
+        <p class="hero-tagline reveal">[Tagline coming soon]</p>
+
+        <div class="hero-actions reveal">
+          <a class="btn btn-gold" href="#video">
+            <svg class="btn-icon" aria-hidden="true"><use href="#i-play"/></svg>
+            Watch the Video
+          </a>
+          <a class="btn btn-outline" href="#booking">Book Us</a>
+        </div>
+      </div>
+
+      <a class="scroll-cue" href="#video" aria-label="Scroll to the music video">
+        <span class="scroll-cue-text">Scroll</span>
+        <span class="scroll-cue-line" aria-hidden="true"></span>
+      </a>
+
+      <span class="ph-badge ph-badge-hero">Placeholder image · replace <code>images/hero.jpg</code></span>
+    </section>
+
+    <!-- ============================================================
+         MUSIC VIDEO
+         Video: when ready, replace the .video-poster block inside
+         #videoSlot with a YouTube/Vimeo <iframe> (see README).
+         ============================================================ -->
+    <section class="section video-section" id="video" aria-labelledby="videoTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Featured</p>
+          <h2 class="section-title" id="videoTitle">Music Video</h2>
+          <span class="ornament" aria-hidden="true"><i></i></span>
+        </header>
+
+        <div class="video-frame reveal" id="videoSlot">
+          <!-- VIDEO EMBED SLOT — swap this poster for an iframe -->
+          <div class="video-poster">
+            <img src="images/video-poster.jpg" alt="Placeholder for the upcoming music video" width="1500" height="843" loading="lazy">
+            <button class="play-btn" type="button" aria-label="Play music video (coming soon)" data-video-play>
+              <svg aria-hidden="true"><use href="#i-play"/></svg>
+            </button>
+            <p class="video-caption">Music video coming soon</p>
+          </div>
+          <!-- /VIDEO EMBED SLOT -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT THE FAMILY
+         ============================================================ -->
+    <section class="section about-section" id="about" aria-labelledby="aboutTitle">
+      <div class="container about-grid">
+        <figure class="about-photo reveal">
+          <img src="images/about.jpg" alt="Placeholder for a family photo" width="1400" height="1750" loading="lazy">
+          <span class="ph-label">Family photo · coming soon</span>
+        </figure>
+
+        <div class="about-copy reveal">
+          <p class="eyebrow">About</p>
+          <h2 class="section-title" id="aboutTitle">The Family</h2>
+          <span class="ornament ornament-left" aria-hidden="true"><i></i></span>
+          <p class="lead placeholder-text">[Bio coming soon]</p>
+          <p class="placeholder-text">[More about the family coming soon — your story, how you started singing together, and what your music is about.]</p>
+          <a class="link-arrow" href="#booking">Booking inquiries <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="container">
+        <h3 class="sub-heading reveal">Meet the Family</h3>
+        <ul class="member-grid">
+          <li class="member-card reveal">
+            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="images/member-1.jpg" alt="Placeholder portrait for Brad" width="1000" height="1250" loading="lazy"></div>
+            <h4 class="member-name">Brad</h4>
+          </li>
+          <li class="member-card reveal">
+            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="images/member-2.jpg" alt="Placeholder portrait for Jenna" width="1000" height="1250" loading="lazy"></div>
+            <h4 class="member-name">Jenna</h4>
+          </li>
+          <li class="member-card reveal">
+            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="images/member-3.jpg" alt="Placeholder portrait for family member 3" width="1000" height="1250" loading="lazy"></div>
+            <h4 class="member-name placeholder-text">[Name]</h4>
+          </li>
+          <li class="member-card reveal">
+            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="images/member-4.jpg" alt="Placeholder portrait for family member 4" width="1000" height="1250" loading="lazy"></div>
+            <h4 class="member-name placeholder-text">[Name]</h4>
+          </li>
+          <li class="member-card reveal">
+            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="images/member-5.jpg" alt="Placeholder portrait for family member 5" width="1000" height="1250" loading="lazy"></div>
+            <h4 class="member-name placeholder-text">[Name]</h4>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MUSIC / LISTEN
+         ============================================================ -->
+    <section class="section music-section" id="music" aria-labelledby="musicTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Listen</p>
+          <h2 class="section-title" id="musicTitle">Music</h2>
+          <span class="ornament" aria-hidden="true"><i></i></span>
+        </header>
+
+        <div class="music-grid">
+          <!-- Spotify embed slot: paste the Spotify <iframe> here -->
+          <div class="embed-slot reveal" id="spotifySlot">
+            <div class="embed-head">
+              <svg aria-hidden="true"><use href="#i-spotify"/></svg>
+              <span>Spotify</span>
+            </div>
+            <div class="embed-body">
+              <span class="embed-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p class="placeholder-text">[Spotify player embed coming soon]</p>
+            </div>
+          </div>
+
+          <!-- Apple Music embed slot: paste the Apple Music <iframe> here -->
+          <div class="embed-slot reveal" id="appleSlot">
+            <div class="embed-head">
+              <svg aria-hidden="true"><use href="#i-apple"/></svg>
+              <span>Apple Music</span>
+            </div>
+            <div class="embed-body">
+              <span class="embed-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p class="placeholder-text">[Apple Music player embed coming soon]</p>
+            </div>
+          </div>
+        </div>
+
+        <ul class="release-grid">
+          <li class="release-card reveal">
+            <div class="release-art"><span class="ph-label">Album art</span><img src="images/album-1.jpg" alt="Placeholder album artwork" width="1000" height="1000" loading="lazy"></div>
+            <div class="release-meta">
+              <h3 class="release-title placeholder-text">[Release title coming soon]</h3>
+              <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">Listen Now</a>
+            </div>
+          </li>
+          <li class="release-card reveal">
+            <div class="release-art"><span class="ph-label">Album art</span><img src="images/album-2.jpg" alt="Placeholder album artwork" width="1000" height="1000" loading="lazy"></div>
+            <div class="release-meta">
+              <h3 class="release-title placeholder-text">[Release title coming soon]</h3>
+              <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">Listen Now</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TOUR / EVENTS
+         ============================================================ -->
+    <section class="section tour-section" id="tour" aria-labelledby="tourTitle">
+      <div class="container container-narrow">
+        <header class="section-head reveal">
+          <p class="eyebrow">On the Road</p>
+          <h2 class="section-title" id="tourTitle">Tour &amp; Events</h2>
+          <span class="ornament" aria-hidden="true"><i></i></span>
+        </header>
+
+        <div class="tour-empty reveal">
+          <p class="tour-empty-title">Tour dates coming soon</p>
+          <p class="tour-empty-text">Want us at your church or event? <a href="#booking">Send a booking inquiry</a>.</p>
+        </div>
+
+        <!-- Example of a future tour-date row (hidden). Duplicate and fill in when dates are announced.
+        <ul class="tour-list">
+          <li class="tour-row">
+            <span class="tour-date">[Month Day, Year]</span>
+            <span class="tour-venue">[Venue name]</span>
+            <span class="tour-city">[City, State]</span>
+            <a class="btn btn-outline btn-sm" href="#">Tickets</a>
+          </li>
+        </ul>
+        -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         GALLERY
+         Photos: replace images/gallery-1.jpg … gallery-6.jpg
+         ============================================================ -->
+    <section class="section gallery-section" id="gallery" aria-labelledby="galleryTitle">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="eyebrow">Moments</p>
+          <h2 class="section-title" id="galleryTitle">Gallery</h2>
+          <span class="ornament" aria-hidden="true"><i></i></span>
+        </header>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item g1 reveal"><img src="images/gallery-1.jpg" alt="Gallery placeholder 1" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
+          <figure class="gallery-item g2 reveal"><img src="images/gallery-2.jpg" alt="Gallery placeholder 2" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
+          <figure class="gallery-item g3 reveal"><img src="images/gallery-3.jpg" alt="Gallery placeholder 3" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
+          <figure class="gallery-item g4 reveal"><img src="images/gallery-4.jpg" alt="Gallery placeholder 4" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
+          <figure class="gallery-item g5 reveal"><img src="images/gallery-5.jpg" alt="Gallery placeholder 5" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
+          <figure class="gallery-item g6 reveal"><img src="images/gallery-6.jpg" alt="Gallery placeholder 6" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BOOKING / CONTACT
+         Front-end only: connect a form service (e.g. Formspree) —
+         set the <form> action and method (see README).
+         ============================================================ -->
+    <section class="section booking-section" id="booking" aria-labelledby="bookingTitle">
+      <div class="container booking-grid">
+        <div class="booking-copy reveal">
+          <p class="eyebrow">Booking &amp; Contact</p>
+          <h2 class="section-title" id="bookingTitle">Invite Us to Sing</h2>
+          <span class="ornament ornament-left" aria-hidden="true"><i></i></span>
+          <p class="placeholder-text">[Booking information coming soon — tell visitors what kinds of events you sing for and how to reach you.]</p>
+
+          <dl class="contact-details">
+            <div>
+              <dt>Email</dt>
+              <dd class="placeholder-text">[Booking email coming soon]</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd class="placeholder-text">[Phone coming soon]</dd>
+            </div>
+            <div>
+              <dt>Management</dt>
+              <dd class="placeholder-text">[Management contact coming soon]</dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="form booking-form reveal" id="bookingForm" action="#" method="post" novalidate data-demo-form>
+          <div class="form-row form-row-2">
+            <div class="field">
+              <label for="bName">Name</label>
+              <input type="text" id="bName" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="bEmail">Email</label>
+              <input type="email" id="bEmail" name="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="form-row form-row-2">
+            <div class="field">
+              <label for="bOrg">Church / Organization</label>
+              <input type="text" id="bOrg" name="organization" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label for="bPhone">Phone</label>
+              <input type="tel" id="bPhone" name="phone" autocomplete="tel">
+            </div>
+          </div>
+          <div class="form-row form-row-2">
+            <div class="field">
+              <label for="bDate">Event Date</label>
+              <input type="date" id="bDate" name="event_date">
+            </div>
+            <div class="field">
+              <label for="bLocation">Event Location</label>
+              <input type="text" id="bLocation" name="event_location" placeholder="City, State">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="bMessage">Tell us about your event</label>
+              <textarea id="bMessage" name="message" rows="5" required></textarea>
+            </div>
+          </div>
+          <button class="btn btn-gold" type="submit">Send Inquiry</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <p class="form-note">This form is a preview and isn’t connected yet. It needs a form service (such as Formspree) before messages can be delivered.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         NEWSLETTER
+         ============================================================ -->
+    <section class="newsletter-section" id="newsletter" aria-labelledby="newsletterTitle">
+      <div class="newsletter-bg" aria-hidden="true">
+        <img src="images/newsletter-bg.jpg" alt="" width="2200" height="1008" loading="lazy">
+      </div>
+      <div class="container container-narrow newsletter-inner reveal">
+        <p class="eyebrow">Stay Connected</p>
+        <h2 class="section-title" id="newsletterTitle">Join Our Mailing List</h2>
+        <span class="ornament" aria-hidden="true"><i></i></span>
+        <p class="newsletter-text placeholder-text">[Newsletter description coming soon]</p>
+        <form class="form newsletter-form" action="#" method="post" novalidate data-demo-form>
+          <label class="sr-only" for="nEmail">Email address</label>
+          <input type="email" id="nEmail" name="email" placeholder="Email address" autocomplete="email" required>
+          <button class="btn btn-gold" type="submit">Subscribe</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand-footer" href="#top" aria-label="Back to top">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="32" r="30.5" fill="none" stroke="currentColor" stroke-opacity="0.55" stroke-width="1"/><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-opacity="0.2" stroke-width="0.6"/><text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="'Cormorant Garamond', Georgia, serif" font-size="25" font-weight="500" fill="#f3ebdd">B<tspan font-style="italic" fill="#e3c98f" font-size="22">&#38;</tspan>J</text></svg>
+        <span class="brand-text">
+          <span class="brand-name">Brad <em>&amp;</em> Jenna</span>
+          <span class="brand-sub">Davis<span class="plus">+3</span></span>
+        </span>
+      </a>
+
+      <nav aria-label="Footer">
+        <ul class="footer-nav">
+          <li><a href="#video">Video</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#music">Music</a></li>
+          <li><a href="#tour">Tour</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#booking">Contact</a></li>
+        </ul>
+      </nav>
+
+      <ul class="social-list" aria-label="Social media (links coming soon)">
+        <li><a href="#" data-placeholder aria-disabled="true" aria-label="Facebook (link coming soon)"><svg aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+        <li><a href="#" data-placeholder aria-disabled="true" aria-label="Instagram (link coming soon)"><svg aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+        <li><a href="#" data-placeholder aria-disabled="true" aria-label="YouTube (link coming soon)"><svg aria-hidden="true"><use href="#i-youtube"/></svg></a></li>
+        <li><a href="#" data-placeholder aria-disabled="true" aria-label="Spotify (link coming soon)"><svg aria-hidden="true"><use href="#i-spotify"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Brad &amp; Jenna Davis+3. All rights reserved.</p>
+      <p class="placeholder-text">Social links coming soon</p>
+    </div>
+  </footer>
+
+  <!-- SVG icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21h3z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.2 9.2v5.6l4.8-2.8z" fill="currentColor"/></symbol>
+    <symbol id="i-spotify" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 9.6c3.3-1 6.9-.7 9.8 1M7.8 12.6c2.7-.8 5.7-.5 8 .9M8.4 15.4c2.1-.6 4.4-.4 6.2.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.9zM14.2 5.8c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z" fill="currentColor"/></symbol>
+  </svg>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
