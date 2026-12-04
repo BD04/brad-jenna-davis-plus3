@@ -9,7 +9,7 @@ Live preview: [bd04.github.io/brad-jenna-davis-plus3](https://bd04.github.io/bra
 davis-plus3-site/
 ├── index.html          ← all page content (text, sections, placeholders)
 ├── css/styles.css      ← styling (colors, fonts, layout, animations)
-├── js/main.js          ← sticky nav, mobile menu, scroll reveals, demo forms
+├── js/main.js          ← sticky nav, mobile menu, scroll reveals, Hold On pop-up, demo forms
 ├── images/             ← placeholder images + favicon (swap these for real photos)
 └── README.md
 ```
@@ -65,9 +65,19 @@ A featured-release section sits just below the hero, with a large square cover, 
 1. **Cover art:** overwrite `images/hold-on-cover.jpg` with the real square artwork, then delete the `<span class="ph-label">Cover art coming soon</span>` in that figure.
 2. **Listen links:** in the `#hold-on` section of `index.html`, find the four buttons (each has an HTML comment above it). Paste the real URL into `href="#"`, then remove `data-placeholder` and `aria-disabled="true"` from that button.
 3. **Release date:** replace `[Release date coming soon]` with the real date when you have one.
-4. **“Coming soon” / “Out now” badge:** the section defaults to *Coming soon*. When the single is out, add the class `is-out-now` to `<section class="section featured-section" id="hold-on" …>` so it becomes `<section class="section featured-section is-out-now" id="hold-on" …>`. That switches the badge with CSS only — no other edits needed.
+4. **“Coming soon” / “Out now” badge:** the section defaults to *Coming soon*. When the single is out, add the class `is-out-now` to `<section class="section featured-section" id="hold-on" …>` so it becomes `<section class="section featured-section is-out-now" id="hold-on" …>`. That one class is the single switch for both the featured section badge and the landing pop-up status line — no other edits needed.
 
 The hero also has a small “New single: Hold On” pill that jumps to this section, and “Hold On” is in the main and footer navigation.
+
+### Landing pop-up
+
+A “Hold On” pop-up appears about 1.25 seconds after someone lands on the site: cover art, a “New Single” label, the title, a Coming Soon / Out Now line, the four listen buttons, and a “Learn more” link that closes the pop-up and scrolls to the featured section.
+
+- It shows **once per browser session** (`sessionStorage` key `davisPlus3.holdOnPopup.seen`), so refreshing in the same tab will not bring it back. A new tab or a new browser session will.
+- **Turn it off** when you no longer want the pop-up (for example after the release push is over): in `index.html`, find `<div class="single-popup" id="holdOnPopup" data-enabled="true" …>` and change `data-enabled="true"` to `data-enabled="false"`. Leave it `true` to keep the pop-up on.
+- Close it with the X, a click on the dimmed backdrop, or the Escape key. It locks page scroll while open and moves keyboard focus into the dialog.
+- **Listen links** in the pop-up are separate from the ones in the `#hold-on` section. When you paste real Spotify / Apple Music / YouTube / Amazon Music URLs, update both sets (each button has an HTML comment above it). Then remove `data-placeholder` and `aria-disabled="true"` from those buttons.
+- The pop-up uses the same cover file, `images/hold-on-cover.jpg`.
 
 ## Adding a hero background video
 

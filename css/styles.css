@@ -882,10 +882,195 @@ a[data-placeholder] { cursor: default; }
   .nav { gap: 1.1rem; }
 }
 
+
+/* ==========================================================================
+   HOLD ON — landing pop-up
+   Hidden until .is-open is added by js/main.js.
+   “Coming Soon” / “Out Now” follows .is-out-now on #holdOnPopup,
+   which JS copies from #hold-on.
+   ========================================================================== */
+.single-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.55s var(--ease), visibility 0s linear 0.55s;
+}
+.single-popup.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.55s var(--ease);
+}
+.single-popup-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 10, 9, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  cursor: pointer;
+}
+.single-popup-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 28.5rem);
+  max-height: min(92dvh, 100%);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 2.35rem 1.85rem 1.85rem;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 169, 106, 0.14) 0%, transparent 55%),
+    linear-gradient(180deg, var(--charcoal-2) 0%, var(--black) 100%);
+  border: 1px solid var(--line);
+  box-shadow:
+    0 40px 80px -20px rgba(0, 0, 0, 0.9),
+    0 0 80px -20px rgba(201, 169, 106, 0.22);
+  transform: translateY(14px) scale(0.96);
+  opacity: 0;
+  transition: transform 0.6s var(--ease), opacity 0.55s var(--ease);
+}
+.single-popup.is-open .single-popup-dialog {
+  transform: none;
+  opacity: 1;
+}
+.single-popup-close {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  z-index: 2;
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  border-radius: 50%;
+  transition: color 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.single-popup-close span {
+  font-family: var(--serif);
+  font-size: 2.15rem;
+  line-height: 1;
+  font-weight: 400;
+  transform: translateY(-0.06em);
+}
+.single-popup-close:hover,
+.single-popup-close:focus-visible {
+  color: var(--gold-light);
+  background: rgba(201, 169, 106, 0.12);
+}
+.single-popup-cover {
+  width: min(100%, 15.5rem);
+  margin: 0 auto 1.35rem;
+  aspect-ratio: 1;
+}
+.single-popup-cover img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  box-shadow:
+    0 28px 50px -18px rgba(0, 0, 0, 0.85),
+    0 0 48px -12px rgba(201, 169, 106, 0.2);
+}
+.single-popup .eyebrow { margin-bottom: 0.55rem; }
+.single-popup-title {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 8vw, 3.6rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  color: var(--cream);
+}
+.single-popup .ornament { margin-top: 1rem; }
+.single-popup-status {
+  margin: 1.05rem auto 0;
+  justify-content: center;
+}
+.single-popup .badge-out { display: none; }
+.single-popup.is-out-now .badge-coming { display: none; }
+.single-popup.is-out-now .badge-out { display: inline; }
+.single-popup-listen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-top: 1.45rem;
+}
+.single-popup-listen .btn {
+  width: 100%;
+  justify-content: center;
+  min-width: 0;
+}
+.single-popup-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.35rem;
+  min-height: 2.75rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.15rem;
+  transition: border-color 0.3s, gap 0.3s, color 0.3s;
+}
+.single-popup-more::after {
+  content: "→";
+  font-size: 0.95em;
+  transition: transform 0.3s var(--ease);
+}
+.single-popup-more:hover,
+.single-popup-more:focus-visible {
+  border-bottom-color: var(--gold);
+  gap: 0.75rem;
+  color: var(--cream);
+}
+body.popup-open { overflow: hidden; }
+
+@media (max-width: 639px) {
+  .single-popup { padding: 0.7rem; }
+  .single-popup-dialog {
+    padding: 2.6rem 1.1rem 1.25rem;
+    width: min(100%, 26rem);
+  }
+  .single-popup-cover { width: min(58vw, 12.75rem); margin-bottom: 1.1rem; }
+  .single-popup-title { font-size: clamp(2.25rem, 11vw, 3rem); }
+  .single-popup-listen { gap: 0.55rem; margin-top: 1.2rem; }
+  .single-popup-listen .btn {
+    padding-inline: 0.45rem;
+    letter-spacing: 0.1em;
+    font-size: 0.62rem;
+    min-height: 44px;
+  }
+  .single-popup-close {
+    width: 3.15rem;
+    height: 3.15rem;
+    top: 0.1rem;
+    right: 0.1rem;
+  }
+}
+
+@media (max-height: 720px) {
+  .single-popup-dialog { padding-block: 2.1rem 1.2rem; }
+  .single-popup-cover { width: min(42vw, 11.5rem); margin-bottom: 0.9rem; }
+  .single-popup .ornament { margin-top: 0.7rem; }
+  .single-popup-listen { margin-top: 1rem; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .reveal { opacity: 1; transform: none; }
+  .single-popup-dialog { transform: none; }
 }
 
 @media (max-width: 639px) {

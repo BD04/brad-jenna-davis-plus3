@@ -123,6 +123,140 @@
     }
   }
 
+
+  /* Hold On landing pop-up
+     Toggle: set data-enabled="false" on #holdOnPopup (see README).
+     Status follows the is-out-now class on #hold-on.
+     Shown once per browser session via sessionStorage. */
+  var POPUP_STORAGE_KEY = 'davisPlus3.holdOnPopup.seen';
+  var POPUP_DELAY_MS = 1250;
+  var popupRoot = document.getElementById('holdOnPopup');
+  if (popupRoot) {
+    var popupDialog = popupRoot.querySelector('.single-popup-dialog');
+    var holdOnSection = document.getElementById('hold-on');
+    var popupOpen = false;
+    var popupTimer = null;
+    var lastFocus = null;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    if (holdOnSection && holdOnSection.classList.contains('is-out-now')) {
+      popupRoot.classList.add('is-out-now');
+    }
+
+    function popupEnabled() {
+      return popupRoot.getAttribute('data-enabled') !== 'false';
+    }
+
+    function alreadySeen() {
+      try { return sessionStorage.getItem(POPUP_STORAGE_KEY) === '1'; }
+      catch (err) { return false; }
+    }
+
+    function markSeen() {
+      try { sessionStorage.setItem(POPUP_STORAGE_KEY, '1'); }
+      catch (err) { /* private mode may block storage */ }
+    }
+
+    if (typeof popupRoot.inert === 'boolean') popupRoot.inert = true;
+
+    function getFocusable() {
+      return Array.prototype.slice.call(
+        popupDialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter(function (el) {
+        return !el.hasAttribute('disabled');
+      });
+    }
+
+    function openPopup() {
+      if (popupOpen || !popupEnabled()) return;
+      if (nav && nav.classList.contains('is-open')) setMenu(false);
+      lastFocus = document.activeElement;
+      popupOpen = true;
+      popupRoot.classList.add('is-open');
+      popupRoot.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('popup-open');
+      if (typeof popupRoot.inert === 'boolean') popupRoot.inert = false;
+      markSeen();
+      window.setTimeout(function () {
+        var focusables = getFocusable();
+        var closeBtn = popupRoot.querySelector('.single-popup-close');
+        (closeBtn || focusables[0] || popupDialog).focus();
+      }, reduceMotion.matches ? 0 : 80);
+    }
+
+    function closePopup(after) {
+      if (!popupOpen) {
+        if (after) after();
+        return;
+      }
+      popupOpen = false;
+      popupRoot.classList.remove('is-open');
+      popupRoot.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('popup-open');
+      if (typeof popupRoot.inert === 'boolean') popupRoot.inert = true;
+      function finish() {
+        if (lastFocus && typeof lastFocus.focus === 'function') {
+          try { lastFocus.focus(); } catch (err) { /* element may be gone */ }
+        }
+        if (after) after();
+      }
+      if (reduceMotion.matches) {
+        finish();
+      } else {
+        window.setTimeout(finish, 400);
+      }
+    }
+
+    popupRoot.addEventListener('click', function (e) {
+      if (e.target.closest('[data-popup-close]')) {
+        e.preventDefault();
+        closePopup();
+      }
+    });
+
+    var learnMore = popupRoot.querySelector('[data-popup-learn]');
+    if (learnMore) {
+      learnMore.addEventListener('click', function (e) {
+        e.preventDefault();
+        closePopup(function () {
+          var target = document.getElementById('hold-on');
+          if (target) {
+            target.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+          }
+        });
+      });
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (!popupOpen) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closePopup();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      var focusables = getFocusable();
+      if (!focusables.length) {
+        e.preventDefault();
+        popupDialog.focus();
+        return;
+      }
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    if (popupEnabled() && !alreadySeen()) {
+      popupTimer = window.setTimeout(openPopup, reduceMotion.matches ? 400 : POPUP_DELAY_MS);
+    }
+  }
+
   /* Footer year */
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());

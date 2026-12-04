@@ -20,7 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="images/hero.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -128,7 +128,8 @@
          URLs in the listen buttons below, then remove data-placeholder
          and aria-disabled="true".
          When the single is out, add the class "is-out-now" to this
-         <section> to switch the badge from “Coming soon” to “Out now”.
+         <section> to switch the badge from “Coming soon” to “Out now”
+         on both this section and the landing pop-up.
          ============================================================ -->
     <section class="section featured-section" id="hold-on" aria-labelledby="holdOnTitle">
       <div class="container featured-inner">
@@ -506,6 +507,64 @@
     <symbol id="i-amazon" viewBox="0 0 24 24"><path d="M4.6 16.8c3.6 2.2 8.2 2.8 12.4 1.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M17.2 16.6c.85.35 2.05 1.05 2.35 1.55.12.2-.02.32-.24.2-1.15-.62-2.2-1.08-3.15-1.28-.22-.04-.28-.32-.08-.44.5-.3 1.05-.62 1.12-.03z" fill="currentColor"/><path d="M9.15 6.05c.7-1.25 2-1.95 3.45-1.95 2.15 0 3.5 1.4 3.5 3.4 0 1.55-.55 2.35-1.95 3.2l-1.35.85v.7c0 .4.25.55 1.1.55h1.45v1.25h-2.7c-1.25 0-1.95-.6-1.95-1.75v-1.25c0-.8.3-1.4 1.75-2.25l.9-.55c.75-.5.95-.85.95-1.45 0-.7-.5-1.15-1.35-1.15-.9 0-1.45.5-1.75 1.35L9.15 6.05z" fill="currentColor"/></symbol>
   </svg>
 
-  <script src="js/main.js?v=4" defer></script>
+
+  <!-- ============================================================
+       HOLD ON — landing pop-up
+       Appears once per browser session, about 1.25s after load.
+       Turn off after the release push: set data-enabled="false"
+       on #holdOnPopup (see README).
+       The “Coming Soon” / “Out Now” line follows the is-out-now
+       class on #hold-on — one switch drives both this pop-up
+       and the featured section.
+       ============================================================ -->
+  <div class="single-popup" id="holdOnPopup" data-enabled="true" aria-hidden="true">
+    <div class="single-popup-backdrop" data-popup-close tabindex="-1"></div>
+    <div class="single-popup-dialog" role="dialog" aria-modal="true" aria-labelledby="holdOnPopupTitle" aria-describedby="holdOnPopupStatus" tabindex="-1">
+      <button type="button" class="single-popup-close" data-popup-close aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <figure class="single-popup-cover">
+        <img src="images/hold-on-cover.jpg" alt="Hold On — cover art coming soon" width="1400" height="1400">
+      </figure>
+      <p class="eyebrow">New Single</p>
+      <h2 class="single-popup-title" id="holdOnPopupTitle">Hold On</h2>
+      <span class="ornament" aria-hidden="true"><i></i></span>
+      <p class="single-popup-status featured-badge" id="holdOnPopupStatus">
+        <span class="badge-coming">Coming Soon</span>
+        <span class="badge-out">Out Now</span>
+      </p>
+      <div class="single-popup-listen">
+        <!--
+          Listen links for “Hold On” (landing pop-up):
+          Replace each href="#" with the real URL, then remove
+          data-placeholder and aria-disabled="true" from that button.
+          Mirror the same URLs in the #hold-on section.
+        -->
+        <!-- Spotify: paste the track or single URL in href -->
+        <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">
+          <svg class="btn-icon" aria-hidden="true"><use href="#i-spotify"/></svg>
+          Spotify
+        </a>
+        <!-- Apple Music: paste the song URL in href -->
+        <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">
+          <svg class="btn-icon" aria-hidden="true"><use href="#i-apple"/></svg>
+          Apple Music
+        </a>
+        <!-- YouTube: paste the official audio or video URL in href -->
+        <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">
+          <svg class="btn-icon" aria-hidden="true"><use href="#i-youtube"/></svg>
+          YouTube
+        </a>
+        <!-- Amazon Music: paste the track URL in href -->
+        <a class="btn btn-outline btn-sm" href="#" data-placeholder aria-disabled="true">
+          <svg class="btn-icon" aria-hidden="true"><use href="#i-amazon"/></svg>
+          Amazon Music
+        </a>
+      </div>
+      <a class="single-popup-more" href="#hold-on" data-popup-learn>Learn more</a>
+    </div>
+  </div>
+
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>
