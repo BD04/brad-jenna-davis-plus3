@@ -252,8 +252,14 @@
       }
     });
 
-    if (popupEnabled() && !alreadySeen()) {
+    /* Only on a plain homepage landing: skip when the URL opens a section (e.g. #about). */
+    var landedOnSection = window.location.hash && window.location.hash !== '#';
+    if (popupEnabled() && !alreadySeen() && !landedOnSection) {
       popupTimer = window.setTimeout(openPopup, reduceMotion.matches ? 400 : POPUP_DELAY_MS);
+      /* If they jump to a section before it appears, don't interrupt them. */
+      window.addEventListener('hashchange', function () {
+        if (!popupOpen && popupTimer) { window.clearTimeout(popupTimer); popupTimer = null; }
+      });
     }
   }
 
