@@ -102,6 +102,79 @@
     });
   });
 
+  /* Newsletter — Kit signup. Submits in the background (fetch) so visitors stay on the page.
+     If the background request fails, falls back to a normal form post to Kit. */
+  var newsletterForm = document.querySelector('form.newsletter-form[action*="kit.com"]');
+  if (newsletterForm && window.fetch && window.FormData) {
+    var nlButton = newsletterForm.querySelector('button[type="submit"]');
+    var nlStatus = newsletterForm.querySelector('.newsletter-status');
+    var nlSuccess = newsletterForm.parentNode.querySelector('.newsletter-success');
+    var nlButtonHTML = nlButton ? nlButton.innerHTML : '';
+
+    function nlSetStatus(msg, isError) {
+      if (!nlStatus) return;
+      nlStatus.textContent = msg || '';
+      nlStatus.classList.toggle('is-error', !!isError);
+    }
+    function nlSending(on) {
+      if (!nlButton) return;
+      nlButton.disabled = on;
+      nlButton.innerHTML = on ? 'Sending\u2026' : nlButtonHTML;
+    }
+
+    newsletterForm.addEventListener('submit', function (e) {
+      if (!newsletterForm.checkValidity()) {
+        e.preventDefault();
+        newsletterForm.reportValidity();
+        return;
+      }
+      e.preventDefault();
+      if (nlButton && nlButton.disabled) return;
+      nlSetStatus('');
+      nlSending(true);
+
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
+      fetch(newsletterForm.action, {
+        method: 'POST',
+        body: new FormData(newsletterForm),
+        headers: { 'Accept': 'application/json' },
+        signal: controller ? controller.signal : undefined
+      }).then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data || {} }; },
+                               function () { return { ok: res.ok, data: {} }; });
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        var data = r.data;
+        if (r.ok && data.status === 'success') {
+          newsletterForm.hidden = true;
+          if (nlSuccess) {
+            nlSuccess.hidden = false;
+            nlSuccess.focus({ preventScroll: true });
+          }
+          return;
+        }
+        // Kit's bot check: send the visitor to Kit's verification page.
+        if (data.status === 'quarantined' && data.url) {
+          window.location.href = data.url;
+          return;
+        }
+        nlSending(false);
+        var fields = data.errors && data.errors.fields;
+        if (fields && fields.indexOf('email_address') !== -1) {
+          nlSetStatus('Please enter a valid email address.', true);
+        } else {
+          nlSetStatus('Sorry, something went wrong. Please try again in a moment.', true);
+        }
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        // Network error or unreadable response: do a normal form post instead.
+        HTMLFormElement.prototype.submit.call(newsletterForm);
+      });
+    });
+  }
+
   /* Optional hero background video — pause on mobile / reduced motion */
   var hero = document.querySelector('.hero');
   var heroVideo = hero && hero.querySelector('video');

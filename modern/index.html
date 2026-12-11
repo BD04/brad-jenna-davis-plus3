@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@300..600&display=swap" rel="stylesheet">
 
   <link rel="preload" as="image" href="../images/hero.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -446,19 +446,19 @@
         <img src="../images/newsletter-bg.jpg" alt="" width="2200" height="1008" loading="lazy">
       </div>
       <div class="container newsletter-inner reveal">
-        <div class="newsletter-copy">
-          <p class="section-index"><span>08</span> Stay Connected</p>
-          <h2 class="section-title section-title-xl" id="newsletterTitle">Join Our<br>Mailing List</h2>
-          <p class="newsletter-text placeholder-text">[Newsletter description coming soon]</p>
+        <div class="newsletter-signup">
+          <p class="section-index" id="newsletterTitle">Stay Connected</p>
+          <form class="form newsletter-form" action="https://app.kit.com/forms/10319575/subscriptions" method="post">
+            <label class="sr-only" for="nEmail">Email address</label>
+            <div class="newsletter-field">
+              <input type="email" id="nEmail" name="email_address" placeholder="Email address" autocomplete="email" required>
+              <button class="btn btn-accent" type="submit">Hear It First <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+            <p class="newsletter-note">New music, video premieres, new merch, and where we&rsquo;ll be singing next. Only a few emails a year.</p>
+            <p class="form-status newsletter-status" role="status" aria-live="polite"></p>
+          </form>
+          <p class="newsletter-success" role="status" aria-live="polite" tabindex="-1" hidden>Thank you! Please check your email and tap the link to confirm, so you&rsquo;ll hear it first.</p>
         </div>
-        <form class="form newsletter-form" action="#" method="post" novalidate data-demo-form>
-          <label class="sr-only" for="nEmail">Email address</label>
-          <div class="newsletter-field">
-            <input type="email" id="nEmail" name="email" placeholder="Email address" autocomplete="email" required>
-            <button class="btn btn-accent" type="submit">Subscribe <span class="arrow" aria-hidden="true">→</span></button>
-          </div>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
       </div>
     </section>
   </main>
@@ -574,6 +574,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>
