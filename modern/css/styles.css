@@ -995,3 +995,59 @@ body.popup-open { overflow: hidden; }
   .nav-list { gap: 0.9rem; }
   .social-list { gap: 0.45rem; }
 }
+
+/* ==========================================================================
+   Formal standing photo as background of "The Family" bio
+   ========================================================================== */
+.about-bg-preview { padding-top: var(--section-pad); }
+.about-bar-wrap .section-bar { margin-bottom: 0; }
+.about-bio { position: relative; overflow: hidden; isolation: isolate; }
+.about-bio .about-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.about-bio .about-bg img { position: absolute; display: block; }
+.about-bio .about-bg::after { content: ""; position: absolute; inset: 0; }
+.about-bio .container { position: relative; }
+
+/* Phone: photo across the top under the 03 ABOUT line, bright and even, fading down behind the heading */
+@media (max-width: 899px) {
+  .about-bio .about-bg img {
+    top: 0; left: 0; width: 100%; height: auto; aspect-ratio: 1400 / 1746;
+    object-fit: cover; object-position: center top;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 4%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 4%);
+  }
+  .about-bio .about-bg::after {
+    background:
+      linear-gradient(to bottom,
+        rgba(12,13,16,0) 0%, rgba(12,13,16,0) 60%,
+        rgba(12,13,16,0.18) 68%, rgba(12,13,16,0.45) 75%,
+        rgba(12,13,16,0.74) 82%, rgba(12,13,16,0.92) 89%,
+        rgba(12,13,16,0.98) 95%, #0c0d10 100%);
+  }
+  .about-bio .about-grid { padding-top: 88vw; }
+  .about-bio .about-copy > p { color: #d9d6cf; }
+}
+
+/* Desktop: photo on the right under the 03 ABOUT line, fading left into the dark page */
+@media (min-width: 900px) {
+  .about-bio { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+  .about-bio .about-grid { padding-top: clamp(2rem, 3.5vw, 3.5rem); }
+  .about-bio .about-bg img {
+    top: 0; right: 0;
+    height: 100%; width: auto; aspect-ratio: 1400 / 1746;
+    object-fit: cover; object-position: center top;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 4%, #000 10%), linear-gradient(to bottom, transparent 0%, #000 5%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 4%, #000 10%), linear-gradient(to bottom, transparent 0%, #000 5%);
+    mask-composite: intersect;
+  }
+  .about-bio .about-bg::after {
+    background:
+      linear-gradient(to right, #0c0d10 0%, rgba(12,13,16,0.94) 28%, rgba(12,13,16,0.7) 35%, rgba(12,13,16,0.28) 40%, rgba(12,13,16,0.06) 44%, rgba(12,13,16,0) 48%, rgba(12,13,16,0) 90%, rgba(12,13,16,0.25) 100%),
+      linear-gradient(to bottom, rgba(12,13,16,0) 0%, rgba(12,13,16,0) 84%, #0c0d10 100%);
+  }
+  .about-bio .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-bio .about-copy { position: static; padding-top: 0; }
+  .about-bio .about-copy > p, .about-bio .about-quote { max-width: 30rem; }
+  .about-bio .about-copy > p { color: #d9d6cf; }
+  .about-bg-preview .section-bar-sub { margin-top: clamp(3rem, 5vw, 4.5rem); }
+}
