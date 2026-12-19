@@ -982,3 +982,16 @@ body.popup-open { overflow: hidden; }
     padding-top: 0.45rem;
   }
 }
+
+/* Desktop header: keep the brand and nav links on one line now that
+   Resources replaced Tour, and tighten spacing on narrower desktops. */
+@media (min-width: 1100px) {
+  .brand { flex-shrink: 0; }
+  .nav-list a { white-space: nowrap; }
+}
+@media (min-width: 1100px) and (max-width: 1319px) {
+  .header-inner { gap: 1rem; }
+  .nav { gap: 1rem; }
+  .nav-list { gap: 0.9rem; }
+  .social-list { gap: 0.45rem; }
+}
