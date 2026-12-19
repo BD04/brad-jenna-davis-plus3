@@ -1,0 +1,71 @@
+/* Store page */
+.store-main { padding-top: var(--header-h); }
+.store-intro { padding-top: clamp(3.5rem, 8vw, 7rem); padding-bottom: clamp(1rem, 3vw, 2rem); }
+.store-intro .hero-eyebrow .dot { width: 6px; height: 6px; }
+.store-lead {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  max-width: 36rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.5;
+  color: var(--fg-dim);
+}
+.store-lead em { font-style: italic; color: var(--fg); }
+.store-intro .btn { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+
+.store-section { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 7vw, 6.5rem); }
+.store-grid { display: grid; gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1rem, 2vw, 1.75rem); }
+.store-card { margin: 0; }
+.store-views { display: grid; gap: clamp(0.5rem, 1vw, 0.9rem); }
+.store-card-tee .store-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.store-view { position: relative; margin: 0; aspect-ratio: 1 / 1; overflow: hidden; border: 1px solid var(--line); background: var(--bg-2); }
+.store-view img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease); }
+.store-view:hover img { transform: scale(1.015); }
+.store-view-label {
+  position: absolute; left: 0.75rem; bottom: 0.75rem; z-index: 2;
+  font-size: 0.66rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--fg);
+  background: rgba(12, 13, 16, 0.72);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  padding: 0.35rem 0.6rem;
+  pointer-events: none;
+}
+.store-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding-top: 1.1rem;
+}
+.store-name {
+  font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em; color: var(--fg);
+}
+.store-soon {
+  font-size: 0.68rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(143, 163, 255, 0.45);
+  padding: 0.35rem 0.65rem;
+  white-space: nowrap;
+}
+
+/* Crewneck: one front view, same image size as a tee view */
+@media (min-width: 700px) {
+  .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .store-card-crew { grid-column: 1 / -1; }
+  .store-card-crew .store-views { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.store-cta { padding-top: 0; }
+.store-cta-inner {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  padding: clamp(1.75rem, 4vw, 3.25rem);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+}
+.store-cta .section-index { display: inline-flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.store-cta .section-index .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.store-cta-title {
+  font-family: var(--display); font-weight: 800; letter-spacing: -0.03em;
+  font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.05; text-transform: uppercase;
+}
+@media (max-width: 639px) {
+  .store-intro .btn, .store-cta .btn { width: 100%; }
+  .store-cta-inner { align-items: stretch; }
+  .store-meta { align-items: flex-start; }
+}

@@ -1051,3 +1051,45 @@ body.popup-open { overflow: hidden; }
   .about-bio .about-copy > p { color: #d9d6cf; }
   .about-bg-preview .section-bar-sub { margin-top: clamp(3rem, 5vw, 4.5rem); }
 }
+
+/* Header with 8 nav items (01 Hold On … 08 Store): use the Menu button
+   below 1180px so the desktop row never wraps or clips the social icons. */
+@media (max-width: 1179px) {
+  .nav-social { display: none; }
+}
+@media (min-width: 1024px) and (max-width: 1179px) {
+  .nav-toggle {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    min-height: 44px; padding: 0.4rem 0 0.4rem 0.8rem;
+    font-family: var(--display); font-weight: 700; font-size: 0.78rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    position: relative; z-index: 120;
+  }
+  .nav-toggle-bars { display: grid; gap: 5px; width: 26px; }
+  .nav-toggle-bars span { display: block; height: 2px; background: var(--fg); transition: transform 0.35s var(--ease); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-bars span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-label { font-size: 0; }
+  .nav-toggle[aria-expanded="true"] .nav-toggle-label::after { content: "Close"; font-size: 0.78rem; }
+
+  .nav {
+    position: fixed; inset: 0; z-index: 110;
+    flex-direction: column; justify-content: center; align-items: flex-start;
+    gap: 2.5rem;
+    padding: calc(var(--header-h) + 2rem) var(--gutter) 3rem;
+    background: var(--bg);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.4s var(--ease), visibility 0s linear 0.4s;
+  }
+  .nav.is-open { opacity: 1; visibility: visible; transition: opacity 0.4s var(--ease); }
+  .nav-list { flex-direction: column; align-items: flex-start; gap: 0.6rem; width: 100%; }
+  .nav-list a {
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    color: var(--fg);
+    line-height: 1.05;
+  }
+  .nav-num { font-size: 0.7rem; }
+  body.nav-open { overflow: hidden; }
+}
