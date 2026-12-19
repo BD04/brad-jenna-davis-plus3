@@ -73,10 +73,20 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 /* Placeholder photos are warm brown/gold; a light neutral grade keeps the
    modern concept from inheriting the old gold cast. Real photos later can
    drop this rule. */
-.hero-media img, .hero-media video, .featured-cover img, .video-poster img,
-.about-photo img, .member-photo img, .release-art img, .gallery-item img,
-.newsletter-bg img, .single-popup-cover img {
+/* Placeholder grade kept only on the still-placeholder art
+   (Hold On cover, album art). Real shoot photos show in full color. */
+.featured-cover img, .release-art img, .single-popup-cover img {
   filter: grayscale(0.72) contrast(1.06) brightness(0.92);
+}
+
+/* 3-photo gallery row: 3:2 landscape on desktop, one per row on smaller screens */
+.gallery-grid.gallery-grid-three .gallery-item { aspect-ratio: 3 / 2; }
+@media (min-width: 860px) {
+  .gallery-grid.gallery-grid-three { grid-template-columns: repeat(3, 1fr); grid-auto-rows: auto; }
+  .gallery-grid.gallery-grid-three .gallery-item { grid-column: auto; grid-row: auto; aspect-ratio: 3 / 2; }
+}
+@media (max-width: 859px) {
+  .gallery-grid.gallery-grid-three { grid-template-columns: 1fr; }
 }
 
 /* ---------- Type helpers ---------- */
@@ -938,4 +948,37 @@ body.popup-open { overflow: hidden; }
 
 @media (max-width: 1023px), (prefers-reduced-motion: reduce) {
   .hero-media video { display: none; }
+}
+
+/* ---------- Phone hero: full 3:2 photo across the top below the header,
+   fading at its bottom edge straight into the title block ---------- */
+@media (max-width: 639px) {
+  .hero {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100svh; /* keeps the next section below the first phone screen, as in the approved render */
+    height: auto;
+  }
+  .hero-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    margin-top: var(--header-h);
+    z-index: 0;
+  }
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+  }
+  .hero-overlay { display: none; }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    padding-top: 0.45rem;
+  }
 }

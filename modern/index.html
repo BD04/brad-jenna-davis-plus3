@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@300..600&display=swap" rel="stylesheet">
 
-  <link rel="preload" as="image" href="../images/hero.jpg">
-  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="preload" as="image" href="images/hero.jpg">
+  <link rel="stylesheet" href="css/styles.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -63,7 +63,7 @@
 
     <!-- ============================================================
          HERO
-         Photo: replace ../images/hero.jpg (landscape, ~2400×1350 or larger)
+         Photo: replace images/hero.jpg (landscape, ~2400×1350 or larger)
          Optional background video: save a muted looping clip as
          ../images/hero.mp4, then uncomment the <video> in .hero-media.
          Phones and “reduce motion” keep the still photo.
@@ -74,11 +74,11 @@
           Optional hero background video. When ../images/hero.mp4 is ready,
           uncomment the <video> below.
 
-          <video muted autoplay loop playsinline poster="../images/hero.jpg" preload="metadata">
+          <video muted autoplay loop playsinline poster="images/hero.jpg" preload="metadata">
             <source src="../images/hero.mp4" type="video/mp4">
           </video>
         -->
-        <img src="../images/hero.jpg" alt="" width="2200" height="1237" fetchpriority="high">
+        <img src="images/hero.jpg" alt="" width="2600" height="1733" fetchpriority="high">
       </div>
       <div class="hero-overlay" aria-hidden="true"></div>
 
@@ -109,7 +109,6 @@
         </div>
       </div>
 
-      <span class="ph-badge ph-badge-hero">Placeholder image · replace <code>images/hero.jpg</code></span>
     </section>
 
     <!-- ============================================================
@@ -194,7 +193,7 @@
         <div class="video-frame reveal" id="videoSlot">
           <!-- VIDEO EMBED SLOT — swap this poster for an iframe -->
           <div class="video-poster">
-            <img src="../images/video-poster.jpg" alt="Placeholder for the upcoming music video" width="1500" height="843" loading="lazy">
+            <img src="images/video-poster.jpg" alt="Brad &amp; Jenna Davis+3 smiling together on the couch" width="1600" height="1066" loading="lazy">
             <button class="play-btn" type="button" aria-label="Play music video (coming soon)" data-video-play>
               <svg aria-hidden="true"><use href="#i-play"/></svg>
               <span>Play</span>
@@ -228,8 +227,7 @@
           </div>
 
           <figure class="about-photo reveal">
-            <img src="../images/about.jpg" alt="Placeholder for a family photo" width="1400" height="1750" loading="lazy">
-            <span class="ph-label">Family photo · coming soon</span>
+            <img src="images/about.jpg" alt="Brad, Jenna, Addisyn, Londyn and Jathan standing together in formal attire" width="1400" height="1746" loading="lazy">
           </figure>
         </div>
       </div>
@@ -241,23 +239,23 @@
         </div>
         <ul class="member-grid">
           <li class="member-card reveal">
-            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="../images/member-1.jpg" alt="Placeholder portrait for Brad" width="1000" height="1250" loading="lazy"></div>
+            <div class="member-photo"><img src="images/member-1.jpg" alt="Portrait of Brad" width="1400" height="2100" loading="lazy"></div>
             <div class="member-meta"><span class="member-num">01</span><h4 class="member-name">Brad</h4></div>
           </li>
           <li class="member-card reveal">
-            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="../images/member-2.jpg" alt="Placeholder portrait for Jenna" width="1000" height="1250" loading="lazy"></div>
+            <div class="member-photo"><img src="images/member-2.jpg" alt="Portrait of Jenna" width="1400" height="2100" loading="lazy"></div>
             <div class="member-meta"><span class="member-num">02</span><h4 class="member-name">Jenna</h4></div>
           </li>
           <li class="member-card reveal">
-            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="../images/member-3.jpg" alt="Placeholder portrait for Addisyn" width="1000" height="1250" loading="lazy"></div>
+            <div class="member-photo"><img src="images/member-3.jpg" alt="Portrait of Addisyn" width="1400" height="2100" loading="lazy"></div>
             <div class="member-meta"><span class="member-num">03</span><h4 class="member-name">Addisyn</h4></div>
           </li>
           <li class="member-card reveal">
-            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="../images/member-4.jpg" alt="Placeholder portrait for Londyn" width="1000" height="1250" loading="lazy"></div>
+            <div class="member-photo"><img src="images/member-4.jpg" alt="Portrait of Londyn" width="1400" height="2100" loading="lazy"></div>
             <div class="member-meta"><span class="member-num">04</span><h4 class="member-name">Londyn</h4></div>
           </li>
           <li class="member-card reveal">
-            <div class="member-photo"><span class="ph-label">Photo coming soon</span><img src="../images/member-5.jpg" alt="Placeholder portrait for Jathan" width="1000" height="1250" loading="lazy"></div>
+            <div class="member-photo"><img src="images/member-5.jpg" alt="Portrait of Jathan" width="1400" height="2100" loading="lazy"></div>
             <div class="member-meta"><span class="member-num">05</span><h4 class="member-name">Jathan</h4></div>
           </li>
         </ul>
@@ -347,7 +345,7 @@
 
     <!-- ============================================================
          GALLERY
-         Photos: replace ../images/gallery-1.jpg … gallery-6.jpg
+         Photos: replace images/gallery-1.jpg … gallery-3.jpg
          ============================================================ -->
     <section class="section gallery-section" id="gallery" aria-labelledby="galleryTitle">
       <div class="container">
@@ -356,13 +354,10 @@
           <h2 class="section-title" id="galleryTitle">Gallery</h2>
         </div>
 
-        <div class="gallery-grid">
-          <figure class="gallery-item g1 reveal"><img src="../images/gallery-1.jpg" alt="Gallery placeholder 1" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
-          <figure class="gallery-item g2 reveal"><img src="../images/gallery-2.jpg" alt="Gallery placeholder 2" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
-          <figure class="gallery-item g3 reveal"><img src="../images/gallery-3.jpg" alt="Gallery placeholder 3" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
-          <figure class="gallery-item g4 reveal"><img src="../images/gallery-4.jpg" alt="Gallery placeholder 4" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
-          <figure class="gallery-item g5 reveal"><img src="../images/gallery-5.jpg" alt="Gallery placeholder 5" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
-          <figure class="gallery-item g6 reveal"><img src="../images/gallery-6.jpg" alt="Gallery placeholder 6" loading="lazy"><span class="ph-label">Photo coming soon</span></figure>
+        <div class="gallery-grid gallery-grid-three">
+          <figure class="gallery-item g1 reveal"><img src="images/gallery-1.jpg" alt="The family dressed up together on the couch" width="1600" height="1067" loading="lazy"></figure>
+          <figure class="gallery-item g2 reveal"><img src="images/gallery-2.jpg" alt="The family standing together outdoors in the woods" width="1600" height="1067" loading="lazy"></figure>
+          <figure class="gallery-item g3 reveal"><img src="images/gallery-3.jpg" alt="The family smiling together on the couch" width="1600" height="1066" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -443,7 +438,7 @@
          ============================================================ -->
     <section class="newsletter-section" id="newsletter" aria-labelledby="newsletterTitle">
       <div class="newsletter-bg" aria-hidden="true">
-        <img src="../images/newsletter-bg.jpg" alt="" width="2200" height="1008" loading="lazy">
+        <img src="images/newsletter-bg.jpg" alt="" width="2600" height="1734" loading="lazy">
       </div>
       <div class="container newsletter-inner reveal">
         <div class="newsletter-signup">
@@ -574,6 +569,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=5" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </body>
 </html>
