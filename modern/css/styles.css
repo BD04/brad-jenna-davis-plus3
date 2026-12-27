@@ -1093,3 +1093,10 @@ body.popup-open { overflow: hidden; }
   .nav-num { font-size: 0.7rem; }
   body.nav-open { overflow: hidden; }
 }
+
+/* Hold On pop-up: real cover art in full color, whole square visible (no crop) */
+.single-popup-cover img { filter: none; object-fit: contain; }
+@media (max-width: 859px) {
+  .single-popup-cover { aspect-ratio: 1 / 1; height: auto; }
+  .single-popup-cover img { object-position: center; }
+}
