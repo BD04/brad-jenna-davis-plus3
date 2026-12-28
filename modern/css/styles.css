@@ -1100,3 +1100,18 @@ body.popup-open { overflow: hidden; }
   .single-popup-cover { aspect-ratio: 1 / 1; height: auto; }
   .single-popup-cover img { object-position: center; }
 }
+
+/* Mobile Hold On pop-up: iOS Safari shrinks the aspect-ratio cover's grid row
+   when the dialog is taller than the viewport, so the body slides up under the
+   cover. Stack as a plain block on mobile and give the body clear top padding. */
+@media (max-width: 859px) {
+  .single-popup-dialog { display: block; }
+  .single-popup-cover {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+  .single-popup-cover img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .single-popup-body { padding: 24px 22px 26px; }
+}
