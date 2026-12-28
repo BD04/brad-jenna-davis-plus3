@@ -1119,3 +1119,18 @@ body.popup-open { overflow: hidden; }
 /* 01 New Single: real Hold On cover in full color, full square, no crop or zoom */
 .featured-cover img { filter: none; object-fit: contain; }
 .featured-cover:hover img { transform: none; }
+
+/* 01 New Single: "Get notified when it drops" link to the email signup */
+.featured-notify-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 44px;
+  font-family: var(--display); font-weight: 700; font-size: 0.85rem;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--fg-dim);
+  border-bottom: 1px solid rgba(242, 239, 232, 0.35);
+  transition: color 0.3s, border-color 0.3s;
+}
+.featured-notify-link span { transition: transform 0.3s var(--ease); }
+.featured-notify-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.featured-notify-link:hover span { transform: translateY(2px); }
+.featured-notify-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
