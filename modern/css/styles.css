@@ -1120,17 +1120,25 @@ body.popup-open { overflow: hidden; }
 .featured-cover img { filter: none; object-fit: contain; }
 .featured-cover:hover img { transform: none; }
 
-/* 01 New Single: "Get notified when it drops" link to the email signup */
+/* 01 New Single: "Get notified when it drops" button to the email signup */
+.featured-date { margin-top: 1.75rem; }
 .featured-notify-link {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  min-height: 44px;
-  font-family: var(--display); font-weight: 700; font-size: 0.85rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  font-family: var(--display); font-weight: 700; font-size: 0.84rem;
   letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--fg-dim);
-  border-bottom: 1px solid rgba(242, 239, 232, 0.35);
-  transition: color 0.3s, border-color 0.3s;
+  white-space: nowrap;
+  color: var(--fg);
+  background: rgba(143, 163, 255, 0.15);
+  border: 1px solid var(--accent);
+  border-radius: 2px;
+  transition: background-color 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
 }
-.featured-notify-link span { transition: transform 0.3s var(--ease); }
-.featured-notify-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.featured-notify-link span { transition: transform 0.35s var(--ease); }
+.featured-notify-link:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .featured-notify-link:hover span { transform: translateY(2px); }
-.featured-notify-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.featured-notify-link:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+@media (max-width: 374px) {
+  .featured-notify-link { font-size: 0.76rem; letter-spacing: 0.06em; padding: 0.7rem 1rem; }
+}
