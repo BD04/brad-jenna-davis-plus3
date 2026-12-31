@@ -83,7 +83,7 @@
   if (playBtn) {
     playBtn.addEventListener('click', function () {
       var caption = document.querySelector('.video-caption');
-      if (caption) caption.textContent = 'Music video coming soon';
+      if (caption) caption.textContent = 'Premieres January 29 at 8:00 PM Central';
     });
   }
 

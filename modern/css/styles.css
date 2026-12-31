@@ -1151,3 +1151,8 @@ body.popup-open { overflow: hidden; }
 .contact-address a:hover { color: var(--accent); }
 @media (min-width: 960px) { .contact-email { align-self: center; } }
 @media (max-width: 600px) { .contact-email .btn { width: 100%; } }
+
+/* Video caption: keep the premiere date away from the Play button on phones */
+@media (max-width: 639px) {
+  .video-caption { left: 0.6rem; bottom: 0.6rem; max-width: calc(100% - 1.2rem); letter-spacing: 0.04em; }
+}
