@@ -1,6 +1,37 @@
-/* Brad & Jenna Davis+3 — site interactions */
+/* Brad & Jenna Davis+3 — MODERN concept interactions */
 (function () {
   'use strict';
+
+  /* Old #booking links (from before the section became Contact Us) jump to #contact.
+     Runs before the Hold On pop-up code below, so a #booking landing counts as a
+     section landing and the pop-up stays closed, just like any other #section link.
+     The address bar is updated with replaceState, which keeps the old #booking entry
+     out of the Back button history. */
+  (function () {
+    function aliasBookingHash() {
+      if (window.location.hash.toLowerCase() !== '#booking') return;
+      var target = document.getElementById('contact');
+      if (!target) {
+        /* Store and Resources have no Contact Us section; their old #booking links go to the homepage's. */
+        if (/\/(store|resources)\.html$/.test(window.location.pathname)) {
+          window.location.replace('index.html#contact');
+        }
+        return;
+      }
+      if (window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search + '#contact');
+        } catch (err) {
+          window.location.hash = 'contact';
+        }
+      } else {
+        window.location.hash = 'contact';
+      }
+      target.scrollIntoView();
+    }
+    aliasBookingHash();
+    window.addEventListener('hashchange', aliasBookingHash);
+  })();
 
   /* Header: solid background once the page is scrolled */
   var header = document.getElementById('siteHeader');
@@ -83,24 +114,82 @@
   if (playBtn) {
     playBtn.addEventListener('click', function () {
       var caption = document.querySelector('.video-caption');
-      if (caption) caption.textContent = 'Music video coming soon';
+      if (caption) caption.textContent = 'Premieres January 29 at 8:00 PM Central';
     });
   }
 
-  /* Demo forms — front-end only until connected to a form service (e.g. Formspree) */
-  document.querySelectorAll('form[data-demo-form]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = form.querySelector('.form-status');
-      if (!form.checkValidity()) {
-        form.reportValidity();
+  /* Newsletter — Kit signup. Submits in the background (fetch) so visitors stay on the page.
+     If the background request fails, falls back to a normal form post to Kit. */
+  var newsletterForm = document.querySelector('form.newsletter-form[action*="kit.com"]');
+  if (newsletterForm && window.fetch && window.FormData) {
+    var nlButton = newsletterForm.querySelector('button[type="submit"]');
+    var nlStatus = newsletterForm.querySelector('.newsletter-status');
+    var nlSuccess = newsletterForm.parentNode.querySelector('.newsletter-success');
+    var nlButtonHTML = nlButton ? nlButton.innerHTML : '';
+
+    function nlSetStatus(msg, isError) {
+      if (!nlStatus) return;
+      nlStatus.textContent = msg || '';
+      nlStatus.classList.toggle('is-error', !!isError);
+    }
+    function nlSending(on) {
+      if (!nlButton) return;
+      nlButton.disabled = on;
+      nlButton.innerHTML = on ? 'Sending\u2026' : nlButtonHTML;
+    }
+
+    newsletterForm.addEventListener('submit', function (e) {
+      if (!newsletterForm.checkValidity()) {
+        e.preventDefault();
+        newsletterForm.reportValidity();
         return;
       }
-      if (status) {
-        status.textContent = 'Thanks! This form is a preview and isn’t connected yet — it needs a form service such as Formspree before messages are delivered.';
-      }
+      e.preventDefault();
+      if (nlButton && nlButton.disabled) return;
+      nlSetStatus('');
+      nlSending(true);
+
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = controller ? setTimeout(function () { controller.abort(); }, 15000) : null;
+
+      fetch(newsletterForm.action, {
+        method: 'POST',
+        body: new FormData(newsletterForm),
+        headers: { 'Accept': 'application/json' },
+        signal: controller ? controller.signal : undefined
+      }).then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data || {} }; },
+                               function () { return { ok: res.ok, data: {} }; });
+      }).then(function (r) {
+        if (timer) clearTimeout(timer);
+        var data = r.data;
+        if (r.ok && data.status === 'success') {
+          newsletterForm.hidden = true;
+          if (nlSuccess) {
+            nlSuccess.hidden = false;
+            nlSuccess.focus({ preventScroll: true });
+          }
+          return;
+        }
+        // Kit's bot check: send the visitor to Kit's verification page.
+        if (data.status === 'quarantined' && data.url) {
+          window.location.href = data.url;
+          return;
+        }
+        nlSending(false);
+        var fields = data.errors && data.errors.fields;
+        if (fields && fields.indexOf('email_address') !== -1) {
+          nlSetStatus('Please enter a valid email address.', true);
+        } else {
+          nlSetStatus('Sorry, something went wrong. Please try again in a moment.', true);
+        }
+      }).catch(function () {
+        if (timer) clearTimeout(timer);
+        // Network error or unreadable response: do a normal form post instead.
+        HTMLFormElement.prototype.submit.call(newsletterForm);
+      });
     });
-  });
+  }
 
   /* Optional hero background video — pause on mobile / reduced motion */
   var hero = document.querySelector('.hero');
@@ -128,7 +217,7 @@
      Toggle: set data-enabled="false" on #holdOnPopup (see README).
      Status follows the is-out-now class on #hold-on.
      Shown once per browser session via sessionStorage. */
-  var POPUP_STORAGE_KEY = 'davisPlus3.holdOnPopup.seen';
+  var POPUP_STORAGE_KEY = 'davisPlus3.modern.holdOnPopup.seen';
   var POPUP_DELAY_MS = 1250;
   var popupRoot = document.getElementById('holdOnPopup');
   if (popupRoot) {
@@ -252,8 +341,14 @@
       }
     });
 
-    if (popupEnabled() && !alreadySeen()) {
+    /* Only on a plain homepage landing: skip when the URL opens a section (e.g. #about). */
+    var landedOnSection = window.location.hash && window.location.hash !== '#';
+    if (popupEnabled() && !alreadySeen() && !landedOnSection) {
       popupTimer = window.setTimeout(openPopup, reduceMotion.matches ? 400 : POPUP_DELAY_MS);
+      /* If they jump to a section before it appears, don't interrupt them. */
+      window.addEventListener('hashchange', function () {
+        if (!popupOpen && popupTimer) { window.clearTimeout(popupTimer); popupTimer = null; }
+      });
     }
   }
 

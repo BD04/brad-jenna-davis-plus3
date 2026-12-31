@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Not Found — Brad &amp; Jenna Davis+3</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c0d10">
+  <script>
+    /* GitHub Pages serves this file for any missing address, so links and assets are
+       built from the site root: "/" on bradandjennadavisplus3.com, or
+       "/brad-jenna-davis-plus3/" on the bd04.github.io preview. */
+    (function () {
+      var path = window.location.pathname;
+      var preview = '/brad-jenna-davis-plus3/';
+      var base = path.indexOf(preview) === 0 ? preview : '/';
+      window.siteBase = base;
+
+      /* Old /modern/... addresses that no longer exist go to the matching root address,
+         keeping any ?query and #section. */
+      var rest = path.slice(base.length);
+      if (rest.indexOf('modern/') === 0) {
+        rest = rest.slice('modern/'.length);
+        if (rest === 'index.html') rest = '';
+        window.location.replace(base + rest + window.location.search + window.location.hash);
+        return;
+      }
+      document.write('<link rel="icon" href="' + base + 'images/favicon.svg" type="image/svg+xml">');
+      document.write('<link rel="stylesheet" href="' + base + 'css/styles.css?v=20">');
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@300..600&display=swap" rel="stylesheet">
+  <style>
+    .notfound { min-height: 100svh; display: grid; place-items: center; padding: 3rem 0; text-align: center; }
+    .notfound .section-title { margin: 1rem 0 1.25rem; }
+    .notfound p.notfound-text { color: var(--muted); max-width: 34rem; margin: 0 auto 2rem; }
+    .notfound-links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .notfound .hero-eyebrow { justify-content: center; }
+  </style>
+</head>
+<body>
+  <main class="notfound">
+    <div class="container">
+      <p class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>404</p>
+      <h1 class="section-title section-title-xl">Page Not Found</h1>
+      <p class="notfound-text">Sorry, we couldn&rsquo;t find that page. It may have moved.</p>
+      <div class="notfound-links">
+        <a class="btn btn-accent" data-root="" href="/">Home <span class="arrow" aria-hidden="true">&#8599;</span></a>
+        <a class="btn btn-outline" data-root="store.html" href="/store.html">Store</a>
+        <a class="btn btn-outline" data-root="resources.html" href="/resources.html">Resources</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var base = window.siteBase || '/';
+      document.querySelectorAll('a[data-root]').forEach(function (a) {
+        var page = a.getAttribute('data-root');
+        a.setAttribute('href', base + (page === 'data-root' ? '' : page));
+      });
+    })();
+  </script>
+</body>
+</html>

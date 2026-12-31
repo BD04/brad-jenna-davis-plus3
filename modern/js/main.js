@@ -2,6 +2,37 @@
 (function () {
   'use strict';
 
+  /* Old #booking links (from before the section became Contact Us) jump to #contact.
+     Runs before the Hold On pop-up code below, so a #booking landing counts as a
+     section landing and the pop-up stays closed, just like any other #section link.
+     The address bar is updated with replaceState, which keeps the old #booking entry
+     out of the Back button history. */
+  (function () {
+    function aliasBookingHash() {
+      if (window.location.hash.toLowerCase() !== '#booking') return;
+      var target = document.getElementById('contact');
+      if (!target) {
+        /* Store and Resources have no Contact Us section; their old #booking links go to the homepage's. */
+        if (/\/(store|resources)\.html$/.test(window.location.pathname)) {
+          window.location.replace('index.html#contact');
+        }
+        return;
+      }
+      if (window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname + window.location.search + '#contact');
+        } catch (err) {
+          window.location.hash = 'contact';
+        }
+      } else {
+        window.location.hash = 'contact';
+      }
+      target.scrollIntoView();
+    }
+    aliasBookingHash();
+    window.addEventListener('hashchange', aliasBookingHash);
+  })();
+
   /* Header: solid background once the page is scrolled */
   var header = document.getElementById('siteHeader');
   function onScroll() {
