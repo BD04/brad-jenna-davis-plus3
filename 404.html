@@ -25,6 +25,42 @@
         window.location.replace(base + rest + window.location.search + window.location.hash);
         return;
       }
+      /* Addresses from the previous Bandzoogle website. */
+      var legacyPages = {
+              "home": "",
+              "about": "#about",
+              "contact": "#contact",
+              "music-store": "#music",
+              "photos": "#gallery",
+              "scheduled-events": "",
+              "product/635237-he-ll-make-a-way": "#music",
+              "product/635316-never-means-never-single": "#music",
+              "product/635327-never-means-never-accompaniment-tack-key-g": "#music",
+              "product/635334-i-wanna-know-accompaniment-track-key-c": "#music",
+              "product/635338-i-wanna-know-chord-chart": "#music",
+              "product/635345-i-wanna-know-single": "#music",
+              "track/2560767/i-wanna-know": "#music",
+              "galleries/845218/the-davis": "#gallery",
+              "event/4178199/546670572/abundant-life-church-christmas-banquet": "",
+              "event/5468103/672355411/gospel-in-the-backyard": "",
+              "event/5920199/709069704/gospel-on-the-lawn-2025-backyard-gospel-concert": ""
+      };
+      var legacyPath = rest.replace(/\/+$/, '').replace(/\.html$/, '');
+      var legacyDest = null;
+      if (Object.prototype.hasOwnProperty.call(legacyPages, legacyPath)) {
+        legacyDest = legacyPages[legacyPath];
+      } else if (/^(product|track)\/[^/]+/.test(legacyPath)) {
+        legacyDest = '#music';
+      } else if (/^galleries\/[^/]+/.test(legacyPath)) {
+        legacyDest = '#gallery';
+      } else if (/^event\/[^/]+/.test(legacyPath)) {
+        legacyDest = '';
+      }
+      if (legacyDest !== null) {
+        window.location.replace(base + window.location.search + legacyDest);
+        return;
+      }
+
       document.write('<link rel="icon" href="' + base + 'images/favicon.svg" type="image/svg+xml">');
       document.write('<link rel="stylesheet" href="' + base + 'css/styles.css?v=20">');
     })();
