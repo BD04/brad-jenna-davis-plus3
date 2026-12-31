@@ -87,21 +87,6 @@
     });
   }
 
-  /* Demo forms — front-end only until connected to a form service (e.g. Formspree) */
-  document.querySelectorAll('form[data-demo-form]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var status = form.querySelector('.form-status');
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      if (status) {
-        status.textContent = 'Thanks! This form is a preview and isn’t connected yet — it needs a form service such as Formspree before messages are delivered.';
-      }
-    });
-  });
-
   /* Newsletter — Kit signup. Submits in the background (fetch) so visitors stay on the page.
      If the background request fails, falls back to a normal form post to Kit. */
   var newsletterForm = document.querySelector('form.newsletter-form[action*="kit.com"]');

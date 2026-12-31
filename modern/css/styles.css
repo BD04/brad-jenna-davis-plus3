@@ -1142,3 +1142,12 @@ body.popup-open { overflow: hidden; }
 @media (max-width: 374px) {
   .featured-notify-link { font-size: 0.76rem; letter-spacing: 0.06em; padding: 0.7rem 1rem; }
 }
+
+/* Contact Us */
+.contact-email { border-top: 1px solid var(--line); padding-top: 2rem; min-width: 0; }
+.contact-email > p:first-child { font-size: 1.1rem; line-height: 1.6; max-width: 32rem; color: var(--fg-dim); }
+.contact-address { margin: 2rem 0 1.5rem; font-size: clamp(1.05rem, 2.2vw, 1.5rem); overflow-wrap: anywhere; }
+.contact-address a { color: var(--fg); text-decoration: underline; text-underline-offset: .2em; }
+.contact-address a:hover { color: var(--accent); }
+@media (min-width: 960px) { .contact-email { align-self: center; } }
+@media (max-width: 600px) { .contact-email .btn { width: 100%; } }
