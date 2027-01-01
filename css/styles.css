@@ -915,7 +915,7 @@ body.popup-open { overflow: hidden; }
   .hero {
     flex-direction: column;
     align-items: stretch;
-    min-height: 100svh; /* keeps the next section below the first phone screen, as in the approved render */
+    min-height: 0; /* size to content; next section follows after a normal section gap */
     height: auto;
   }
   .hero-media {
@@ -939,6 +939,14 @@ body.popup-open { overflow: hidden; }
     position: relative;
     z-index: 1;
     padding-top: 0.45rem;
+    padding-bottom: 12px;
+  }
+  /* Preserve the 44px tap targets while removing the unused space below the logos. */
+  .hero-follow { margin-bottom: -6px; }
+  #hold-on { padding-top: 23px; }
+  #hold-on .section-bar {
+    padding-bottom: 12px;
+    margin-bottom: 28px;
   }
 }
 
